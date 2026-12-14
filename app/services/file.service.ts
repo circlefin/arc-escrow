@@ -19,7 +19,6 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 import { v4 as uuidv4 } from "uuid";
 import { FILE_CONSTANTS } from "@/lib/constants";
-import { DocumentAnalysis } from "@/types/agreements";
 
 export const createFileService = (supabase: SupabaseClient) => ({
   validateFile(file: File): void {
@@ -102,33 +101,5 @@ export const createFileService = (supabase: SupabaseClient) => ({
     }
 
     return data.signedUrl;
-  },
-
-  async analyzeDocument(file: File): Promise<DocumentAnalysis> {
-    const formData = new FormData();
-    formData.append("file", file);
-
-    const response = await fetch("/api/contracts/gatherDocumentInfo", {
-      method: "POST",
-      body: formData,
-    });
-
-    if (!response.ok) {
-      let errorMessage = "Failed to process document";
-      try {
-        const errorResponse = await response.json();
-        errorMessage = errorResponse.details || errorMessage;
-      } catch {
-        // Optional: Log the parsing error if needed
-      }
-      throw new Error(errorMessage);
-    }
-
-    try {
-      const data = await response.json();
-      return data;
-    } catch {
-      throw new Error("Failed to parse response data");
-    }
   },
 });
