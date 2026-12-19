@@ -16,9 +16,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? process.env.NEXT_PUBLIC_VERCEL_URL
-  : "http://localhost:3000";
+import { resolveBaseUrl } from "@/lib/utils/base-url";
+
+const baseUrl = resolveBaseUrl(process.env.NEXT_PUBLIC_VERCEL_URL);
 
 export default async function Transaction({
   params,

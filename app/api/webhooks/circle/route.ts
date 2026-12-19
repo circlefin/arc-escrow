@@ -19,10 +19,9 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server-client";
+import { resolveBaseUrl } from "@/lib/utils/base-url";
 
-const baseUrl = process.env.VERCEL_URL
-  ? process.env.VERCEL_URL
-  : "http://localhost:3000";
+const baseUrl = resolveBaseUrl(process.env.VERCEL_URL);
 
 async function updateAgreementTransaction(transactionId: string, notification: Record<string, any>) {
   const supabase = createSupabaseServerClient();

@@ -22,10 +22,9 @@ import { encodedRedirect } from "@/lib/utils/utils";
 import { createClient } from "@/lib/utils/supabase/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { resolveBaseUrl } from "@/lib/utils/base-url";
 
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? process.env.NEXT_PUBLIC_VERCEL_URL
-  : "http://localhost:3000";
+const baseUrl = resolveBaseUrl(process.env.NEXT_PUBLIC_VERCEL_URL);
 
 export const signUpAction = async (formData: FormData) => {
   const email = formData.get("email")?.toString();

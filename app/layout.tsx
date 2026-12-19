@@ -25,15 +25,14 @@ import { Toaster } from "@/components/ui/sonner";
 import Link from "next/link";
 import "./globals.css";
 import { ThemeSwitcher } from "@/components/theme-switcher";
+import { resolveBaseUrl } from "@/lib/utils/base-url";
 
 const oxanium = Oxanium({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-const defaultUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? process.env.NEXT_PUBLIC_VERCEL_URL
-  : "http://localhost:3000";
+const defaultUrl = resolveBaseUrl(process.env.NEXT_PUBLIC_VERCEL_URL);
 
 export const metadata = {
   metadataBase: new URL(defaultUrl),
