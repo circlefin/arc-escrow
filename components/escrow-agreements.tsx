@@ -29,10 +29,9 @@ import { toast } from "sonner";
 import { useEscrowAgreements } from "@/app/hooks/useEscrowAgreements";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser-client";
 import EscrowAgreementsTable from "@/components/agreements-table";
+import { resolveBaseUrl } from "@/lib/utils/base-url";
 
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? process.env.NEXT_PUBLIC_VERCEL_URL
-  : "http://localhost:3000";
+const baseUrl = resolveBaseUrl(process.env.NEXT_PUBLIC_VERCEL_URL);
 
 const supabase = createSupabaseBrowserClient();
 

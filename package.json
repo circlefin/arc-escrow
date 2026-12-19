@@ -4,7 +4,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "generate-wallet": "node generate-wallet.mjs"
+    "generate-wallet": "node generate-wallet.mjs",
+    "test": "node --test lib/utils/base-url.test.mts"
   },
   "dependencies": {
     "@circle-fin/developer-controlled-wallets": "^4.6.0",

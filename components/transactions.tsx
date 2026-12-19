@@ -42,6 +42,7 @@ import {
 } from "@/components/ui/pagination";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser-client";
 import { Skeleton } from "@/components/ui/skeleton";
+import { resolveBaseUrl } from "@/lib/utils/base-url";
 
 interface Transaction {
   id: string;
@@ -170,9 +171,7 @@ async function syncTransactions(
   return uniqueTransactions;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? process.env.NEXT_PUBLIC_VERCEL_URL
-  : "http://localhost:3000";
+const baseUrl = resolveBaseUrl(process.env.NEXT_PUBLIC_VERCEL_URL);
 
 const supabase = createSupabaseBrowserClient();
 

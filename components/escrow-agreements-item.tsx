@@ -31,6 +31,7 @@ import { ValidationFailedDialog } from "./validation-failed-dialog";
 import { ValidationSucceededDialog } from "./validation-succeeded-dialog";
 import { Input } from "@/components/ui/input";
 import { CopyButton } from "@/components/copy-button";
+import { resolveBaseUrl } from "@/lib/utils/base-url";
 
 interface EscrowAgreementCardProps {
   agreement: EscrowAgreementWithDetails;
@@ -54,9 +55,7 @@ interface Amount {
   location: string;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? process.env.NEXT_PUBLIC_VERCEL_URL
-  : "http://localhost:3000";
+const baseUrl = resolveBaseUrl(process.env.NEXT_PUBLIC_VERCEL_URL);
 
 const supabase = createSupabaseBrowserClient();
 

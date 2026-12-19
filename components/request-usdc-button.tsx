@@ -22,14 +22,13 @@ import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 import { type FunctionComponent, useState } from "react";
 import { toast } from "sonner";
+import { resolveBaseUrl } from "@/lib/utils/base-url";
 
 interface Props {
   walletAddress: string;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? process.env.NEXT_PUBLIC_VERCEL_URL
-  : "http://localhost:3000";
+const baseUrl = resolveBaseUrl(process.env.NEXT_PUBLIC_VERCEL_URL);
 
 export const RequestUsdcButton: FunctionComponent<Props> = ({ walletAddress }) => {
   const [requesting, setRequesting] = useState(false);
