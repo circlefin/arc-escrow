@@ -107,7 +107,7 @@ contract RefundProtocol is EIP712 {
 
     /**
      * A function that returns a payment to the refundTo address to cover a refund or a chargeback.
-     * This function is callable only by the recipient of the payment, and can only be payed by the recipient.
+     * Only the payment recipient can call this function. The refund is paid from their balance.
      * @param paymentID payment to refund
      */
     function refundByRecipient(uint256 paymentID) external {
