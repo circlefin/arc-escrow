@@ -42,6 +42,9 @@
     "uuid": "^10.0.0",
     "zod": "^3.23.8"
   },
+  "overrides": {
+    "postcss@8": "8.5.35"
+  },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "20.10.6",
